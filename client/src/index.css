@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&family=SF+Pro+Text:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 9%);
+  --primary: hsl(15 90% 60%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(0 0% 95%);
+  --secondary-foreground: hsl(0 0% 9%);
+  --muted: hsl(0 0% 95%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(0 0% 95%);
+  --accent-foreground: hsl(0 0% 9%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 90%);
+  --input: hsl(0 0% 95%);
+  --ring: hsl(15 90% 60%);
+  --radius: 0.75rem;
+  
+  /* Nike brand colors */
+  --nike-orange: hsl(15 90% 60%);
+  --electric-blue: hsl(195 100% 50%);
+  --success-green: hsl(142 76% 36%);
+  --warning-orange: hsl(43 86% 60%);
+  --error-red: hsl(0 84% 60%);
+  
+  /* Typography */
+  --font-sf-pro: 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', sans-serif;
+  --font-sf-text: 'SF Pro Text', '-apple-system', 'BlinkMacSystemFont', 'system-ui', sans-serif;
+}
+
+.dark {
+  --background: hsl(0 0% 9%);
+  --foreground: hsl(0 0% 95%);
+  --card: hsl(0 0% 9%);
+  --card-foreground: hsl(0 0% 95%);
+  --popover: hsl(0 0% 9%);
+  --popover-foreground: hsl(0 0% 95%);
+  --primary: hsl(15 90% 60%);
+  --primary-foreground: hsl(0 0% 9%);
+  --secondary: hsl(0 0% 15%);
+  --secondary-foreground: hsl(0 0% 95%);
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 65%);
+  --accent: hsl(0 0% 15%);
+  --accent-foreground: hsl(0 0% 95%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 95%);
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 15%);
+  --ring: hsl(15 90% 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sf-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sf-pro);
+  }
+}
+
+@layer components {
+  .nike-curve {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+  }
+  
+  .hero-gradient {
+    background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .chart-bar {
+    transition: all 0.3s ease;
+  }
+  
+  .chart-bar:hover {
+    transform: scaleY(1.1);
+  }
+  
+  .nike-button {
+    @apply bg-nike-orange text-black font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95;
+  }
+  
+  .nike-card {
+    @apply bg-white rounded-2xl shadow-lg overflow-hidden;
+  }
+  
+  .metric-card {
+    @apply text-center p-3 bg-gray-50 rounded-lg;
+  }
+  
+  .suggestion-item {
+    @apply flex items-start space-x-3 p-3 bg-gray-800 rounded-lg;
+  }
+  
+  .nav-item {
+    @apply flex flex-col items-center space-y-1 py-2 transition-colors;
+  }
+  
+  .nav-item.active {
+    @apply text-black;
+  }
+  
+  .nav-item:not(.active) {
+    @apply text-gray-400;
+  }
+}
+
+@layer utilities {
+  .text-nike-orange {
+    color: var(--nike-orange);
+  }
+  
+  .bg-nike-orange {
+    background-color: var(--nike-orange);
+  }
+  
+  .text-electric-blue {
+    color: var(--electric-blue);
+  }
+  
+  .bg-electric-blue {
+    background-color: var(--electric-blue);
+  }
+  
+  .text-success-green {
+    color: var(--success-green);
+  }
+  
+  .bg-success-green {
+    background-color: var(--success-green);
+  }
+  
+  .text-warning-orange {
+    color: var(--warning-orange);
+  }
+  
+  .bg-warning-orange {
+    background-color: var(--warning-orange);
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(30px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .nike-card {
+    @apply mx-0 rounded-xl;
+  }
+  
+  /* Touch feedback */
+  button:active, 
+  [role="button"]:active {
+    transform: scale(0.95);
+  }
+  
+  /* Safe area handling */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Loading states */
+.loading-skeleton {
+  @apply bg-gray-200 animate-pulse rounded;
+}
+
+.dark .loading-skeleton {
+  @apply bg-gray-700;
+}
+
+/* Video player styles */
+.video-player {
+  @apply relative w-full bg-black rounded-lg overflow-hidden;
+  aspect-ratio: 16/9;
+}
+
+.video-controls {
+  @apply absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4;
+}
+
+/* Chart animations */
+@keyframes chartBarGrow {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--bar-height);
+  }
+}
+
+.chart-bar-animated {
+  animation: chartBarGrow 0.8s ease-out forwards;
+}
